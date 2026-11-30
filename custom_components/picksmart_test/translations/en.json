@@ -1,0 +1,13 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Picksmart BLE Panel Test",
+        "description": "Enable the panel test action. Enter the display's Bluetooth address when running the action in Developer Tools."
+      }
+    },
+    "abort": {
+      "already_configured": "Picksmart BLE Panel Test is already configured."
+    }
+  }
+}
