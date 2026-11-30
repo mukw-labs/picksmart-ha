@@ -1,0 +1,12 @@
+{
+  "domain": "picksmart_test",
+  "name": "Picksmart BLE Panel Test",
+  "version": "0.1.0",
+  "documentation": "https://github.com/mukw-labs/picksmart-ha",
+  "dependencies": [
+    "bluetooth"
+  ],
+  "codeowners": [],
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/mukw-labs/picksmart-ha/issues"
+}
