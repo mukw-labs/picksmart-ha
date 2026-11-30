@@ -4,11 +4,9 @@ Experimental Home Assistant integration for Picksmart double-sided 7.5-inch disp
 
 ## Installation
 
-Add https://github.com/mukw-labs/picksmart-ha as a custom repository in HACS, category Integration. Download the integration, add the following to configuration.yaml and restart Home Assistant:
+Add https://github.com/mukw-labs/picksmart-ha as a custom repository in HACS, category Integration. Download the integration and restart Home Assistant. Go to Settings → Devices & services → Add integration, search for **Picksmart BLE Panel Test**, and submit the setup form. No YAML configuration is required. The action is registered once; the target Bluetooth address is provided each time the action is called.
 
-```yaml
-picksmart_test:
-```
+Legacy YAML setup (`picksmart_test: {}`) is still supported, but is not required.
 
 Uses Home Assistant Bluetooth, including compatible active Bluetooth proxies. Disconnect the ATC web uploader and pause existing image automations while testing.
 
