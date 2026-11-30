@@ -36,7 +36,8 @@ def select_profile(config, panel):
     describe(config)
     if (struct.unpack_from("<HH", config, 0) != (0xFFFF, 0x0055)
             or struct.unpack_from("<HH", config, 9) != (480, 800)
-            or struct.unpack_from("<I", config, 23)[0] != 1):
+            or config[4] != 1
+            or config[17] != 2):
         raise HomeAssistantError("Not the expected Picksmart dynamic hardware configuration")
     pins = struct.unpack_from("<10H", config, 44)
     if (pins[:2] != (0x0120, 0x0202) or pins[6:10] != (0x0380, 0x0180, 0x0001, 0)
