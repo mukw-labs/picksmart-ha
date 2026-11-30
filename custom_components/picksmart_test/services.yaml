@@ -1,0 +1,24 @@
+panel:
+  name: Test panel configuration
+  description: Read or temporarily test the Picksmart panel configuration over HA Bluetooth. Does not save settings or send a reboot command.
+  fields:
+    address:
+      name: Bluetooth MAC address
+      required: true
+      example: "90:33:37:33:70:41"
+      selector:
+        text:
+    panel:
+      name: Panel
+      required: true
+      selector:
+        select:
+          options:
+            - label: Read configuration only
+              value: read
+            - label: Display A
+              value: a
+            - label: Display B
+              value: b
+            - label: Both displays
+              value: both
