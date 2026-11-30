@@ -48,6 +48,29 @@ def select_profile(config, panel):
 
 
 async def async_setup(hass, config):
+    """Retain optional legacy YAML setup."""
+    if DOMAIN in config:
+        hass.data.setdefault(DOMAIN, {})["yaml_enabled"] = True
+        _register_action(hass)
+    return True
+
+
+async def async_setup_entry(hass, entry):
+    """Enable the service from the UI."""
+    _register_action(hass)
+    return True
+
+
+async def async_unload_entry(hass, entry):
+    """Remove the action when the UI entry is removed."""
+    if not hass.data.get(DOMAIN, {}).get("yaml_enabled"):
+        hass.services.async_remove(DOMAIN, "panel")
+    return True
+
+
+def _register_action(hass):
+    if hass.services.has_service(DOMAIN, "panel"):
+        return True
     lock = asyncio.Lock()
 
     async def panel_service(call):
